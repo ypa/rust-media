@@ -95,22 +95,8 @@ fn main() {
     catalog.add(podcast);
     catalog.add(placeholder);
 
-    // let item = catalog.get_by_index(40);
+    let item = catalog.get_by_index(40);
+    let placeholder = Media::Placeholder;
 
-    // println!("{:#?}", item);
-
-    match catalog.get_by_index(999) {
-        Some(value) => {
-            println!("Item: {:#?}", value);
-        }
-        None => {
-            println!("No value available at that index.");
-        }
-    }
-
-    // if let Some(value) = catalog.get_by_index(0) {
-    //     println!("Item in pattern matching: {:#?}", value);
-    // } else {
-    //     println!("No value available at that index.");
-    // }
+    println!("{:#?}", item.unwrap_or(&placeholder));
 }
