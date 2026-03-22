@@ -52,6 +52,16 @@ impl Catalog {
     fn add(&mut self, media: Media) {
         self.items.push(media);
     }
+
+    fn get_by_index(&self, index: usize) -> Option<&Media> {
+        if self.items.len() > index {
+            // Good!
+            Some(&self.items[index])
+        } else {
+            // Bad!
+            None
+        }
+    }
 }
 
 fn print_media(media: Media) {
@@ -59,7 +69,6 @@ fn print_media(media: Media) {
 }
 
 fn main() {
-    println!("Hello, world!");
     let audiobook = Media::Audiobook {
         title: String::from("An Audiobook"),
     };
@@ -85,5 +94,23 @@ fn main() {
     catalog.add(bad_book);
     catalog.add(podcast);
     catalog.add(placeholder);
-    println!("{:#?}", catalog)
+
+    // let item = catalog.get_by_index(40);
+
+    // println!("{:#?}", item);
+
+    match catalog.get_by_index(999) {
+        Some(value) => {
+            println!("Item: {:#?}", value);
+        }
+        None => {
+            println!("No value available at that index.");
+        }
+    }
+
+    // if let Some(value) = catalog.get_by_index(0) {
+    //     println!("Item in pattern matching: {:#?}", value);
+    // } else {
+    //     println!("No value available at that index.");
+    // }
 }
